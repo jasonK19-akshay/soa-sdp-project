@@ -42,12 +42,12 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
 
                 .requestMatchers(
-                    "/auth/",
-                    "/auth/register",
-                    "/auth/login",
-                    "/auth/test",
-                    "/swagger-ui/**",
-                    "/v3/api-docs/**"
+                    "/auth/**"
+//                    "/auth/register",
+//                    "/auth/login",
+//                    "/auth/test",
+//                    "/swagger-ui/**",
+//                    "/v3/api-docs/**"
                 ).permitAll()
 
                 .anyRequest().authenticated()
