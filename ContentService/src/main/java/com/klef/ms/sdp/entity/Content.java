@@ -1,4 +1,4 @@
-package entity;
+package com.klef.ms.sdp.entity;
 
 import java.time.LocalDate;
 

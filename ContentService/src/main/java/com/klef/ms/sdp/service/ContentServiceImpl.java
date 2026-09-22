@@ -1,18 +1,19 @@
-package service;
+package com.klef.ms.sdp.service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
-import client.UsageClient;
-import dto.ContentRequest;
-import dto.ContentResponse;
-import dto.UsageRequest;
-import entity.Content;
-import exception.ResourceNotFoundException;
+import com.klef.ms.sdp.client.UsageClient;
+import com.klef.ms.sdp.dto.ContentRequest;
+import com.klef.ms.sdp.dto.ContentResponse;
+import com.klef.ms.sdp.dto.UsageRequest;
+import com.klef.ms.sdp.entity.Content;
+import com.klef.ms.sdp.exception.ResourceNotFoundException;
+import com.klef.ms.sdp.repository.ContentRepository;
+
 import lombok.RequiredArgsConstructor;
-import repository.ContentRepository;
 
 @Service
 @RequiredArgsConstructor

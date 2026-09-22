@@ -1,10 +1,10 @@
-package service;
+package com.klef.ms.sdp.service;
 
 
 import java.util.List;
 
-import dto.ContentRequest;
-import dto.ContentResponse;
+import com.klef.ms.sdp.dto.ContentRequest;
+import com.klef.ms.sdp.dto.ContentResponse;
 
 
 public interface ContentService {

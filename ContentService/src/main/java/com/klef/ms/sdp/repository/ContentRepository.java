@@ -1,10 +1,10 @@
-package repository;
+package com.klef.ms.sdp.repository;
 
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import entity.Content;
+import com.klef.ms.sdp.entity.Content;
 
 
 @Repository

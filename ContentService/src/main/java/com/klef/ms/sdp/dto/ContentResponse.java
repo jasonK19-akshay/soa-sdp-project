@@ -1,4 +1,4 @@
-package dto;
+package com.klef.ms.sdp.dto;
 
 import java.time.LocalDate;
 
