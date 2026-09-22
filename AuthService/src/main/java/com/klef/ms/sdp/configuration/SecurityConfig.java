@@ -30,7 +30,9 @@ public class SecurityConfig {
 
         http
             .csrf(csrf -> csrf.disable())
+
             .formLogin(form -> form.disable())
+
             .httpBasic(httpBasic -> httpBasic.disable())
 
             .sessionManagement(session ->
@@ -42,12 +44,14 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
 
                 .requestMatchers(
-                    "/auth/**"
-//                    "/auth/register",
-//                    "/auth/login",
-//                    "/auth/test",
-//                    "/swagger-ui/**",
-//                    "/v3/api-docs/**"
+                    "/auth/",
+                    "/auth/test",
+                    "/auth/register",
+                    "/auth/login",
+
+                    "/swagger-ui/**",
+                    "/swagger-ui.html",
+                    "/v3/api-docs/**"
                 ).permitAll()
 
                 .anyRequest().authenticated()
