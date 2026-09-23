@@ -10,7 +10,7 @@ import com.klef.ms.sdp.dto.UsageRequest;
 @FeignClient(name = "UsageService")
 public interface UsageClient {
 
-	@PostMapping("/usage/add")
+	@PostMapping("/usage/record")
 	void recordUsage(@RequestBody UsageRequest request);
 
 }
