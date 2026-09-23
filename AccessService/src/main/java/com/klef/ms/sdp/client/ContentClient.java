@@ -9,6 +9,6 @@ import com.klef.ms.sdp.dto.ContentResponse;
 @FeignClient(name = "ContentService")
 public interface ContentClient
 {
-    @GetMapping("/api/content/{id}")
+    @GetMapping("/content/display/{id}")
     ContentResponse getContentById(@PathVariable Long id);
 }
