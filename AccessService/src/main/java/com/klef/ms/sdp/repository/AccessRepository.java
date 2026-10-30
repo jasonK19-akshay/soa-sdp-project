@@ -9,11 +9,14 @@ import org.springframework.stereotype.Repository;
 import com.klef.ms.sdp.entity.Access;
 
 @Repository
-public interface AccessRepository extends JpaRepository<Access, Long>
+public interface AccessRepository
+        extends JpaRepository<Access, Long>
 {
     List<Access> findByUserId(Long userId);
 
     List<Access> findByContentId(Long contentId);
 
-    Optional<Access> findByUserIdAndContentId(Long userId, Long contentId);
+    Optional<Access> findByUserIdAndContentId(
+            Long userId,
+            Long contentId);
 }

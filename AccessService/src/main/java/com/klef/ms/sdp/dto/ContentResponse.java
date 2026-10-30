@@ -14,5 +14,5 @@ public class ContentResponse
     private String description;
     private String category;
     private String contentType;
-    private String fileUrl;
-}
+    private String resourceUrl;
+    }

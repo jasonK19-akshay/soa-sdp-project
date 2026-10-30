@@ -1,6 +1,6 @@
 package com.klef.ms.sdp.entity;
 
-public enum AccessStatus 
+public enum AccessStatus
 {
     ACTIVE,
     EXPIRED,

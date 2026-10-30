@@ -1,6 +1,7 @@
 package com.klef.ms.sdp.exception;
 
-public class ResourceNotFoundException extends RuntimeException
+public class ResourceNotFoundException
+        extends RuntimeException
 {
     public ResourceNotFoundException(String message)
     {

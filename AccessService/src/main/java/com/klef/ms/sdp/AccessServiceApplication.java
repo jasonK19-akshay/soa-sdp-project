@@ -6,10 +6,14 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
 @EnableFeignClients
-public class AccessServiceApplication {
+public class AccessServiceApplication
+{
+    public static void main(String[] args)
+    {
+        SpringApplication.run(
+                AccessServiceApplication.class,
+                args);
 
-    public static void main(String[] args) {
-        SpringApplication.run(AccessServiceApplication.class, args);
         System.out.println("Access Service Running...");
     }
 }

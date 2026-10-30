@@ -15,7 +15,9 @@ public class SwaggerConfig
         return new OpenAPI()
                 .info(new Info()
                         .title("Access Service API")
-                        .description("APIs for managing user access and permissions .")
+                        .description(
+                                "APIs for managing user access "
+                                + "and permissions.")
                         .version("1.0"));
     }
 }

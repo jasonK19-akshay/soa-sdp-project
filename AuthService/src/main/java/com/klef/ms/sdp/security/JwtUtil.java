@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
+import com.klef.ms.sdp.entity.User;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -22,16 +24,14 @@ public class JwtUtil {
     @Value("${jwt.expiration}")
     private long expiration;
 
-    public String generateToken(UserDetails userDetails) {
+    public String generateToken(User user) {
 
-        String role = userDetails.getAuthorities()
-                .iterator()
-                .next()
-                .getAuthority();
+        String role = user.getRole().name();
 
         return Jwts.builder()
-                .setSubject(userDetails.getUsername())
-                .claim("role", role)
+                .setSubject(user.getEmail())
+                .claim("userId", user.getId())
+                .claim("role", "ROLE_" + role)
                 .setIssuedAt(new Date())
                 .setExpiration(
                         new Date(
@@ -83,7 +83,8 @@ public class JwtUtil {
     private Key getSigningKey() {
 
         return Keys.hmacShaKeyFor(
-                secret.getBytes()
+                secret.getBytes(
+                        java.nio.charset.StandardCharsets.UTF_8)
         );
     }
 

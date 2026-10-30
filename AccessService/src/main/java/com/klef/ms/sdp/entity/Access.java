@@ -22,7 +22,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Access 
+public class Access
 {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
