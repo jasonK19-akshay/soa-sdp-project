@@ -1,0 +1,13 @@
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\client\UsageClient.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\configuration\SwaggerConfig.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\ContentServiceApplication.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\controller\ContentController.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\dto\ContentRequest.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\dto\ContentResponse.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\dto\UsageRequest.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\entity\Content.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\exception\GlobalExceptionHandler.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\exception\ResourceNotFoundException.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\repository\ContentRepository.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\service\ContentService.java
+C:\SOA\soa-sdp-project\ContentService\src\main\java\com\klef\ms\sdp\service\ContentServiceImpl.java

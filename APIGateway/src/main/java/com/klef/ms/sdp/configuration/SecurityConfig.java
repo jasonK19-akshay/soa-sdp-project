@@ -62,12 +62,15 @@ public class SecurityConfig {
                     "/auth/login"
                 ).permitAll()
 
-                // Swagger
+                // Public Swagger endpoints
                 .requestMatchers(
                     "/swagger-ui/**",
                     "/swagger-ui.html",
                     "/v3/api-docs/**"
                 ).permitAll()
+
+                // Public Actuator endpoints for testing
+                .requestMatchers("/actuator/**").permitAll()
 
                 // UsageService requires JWT
                 .requestMatchers("/usage/**").authenticated()
@@ -82,5 +85,4 @@ public class SecurityConfig {
 
         return http.build();
     }
-
 }

@@ -1,0 +1,16 @@
+com\klef\ms\sdp\controller\ContentController.class
+com\klef\ms\sdp\dto\UsageRequest$UsageRequestBuilder.class
+com\klef\ms\sdp\repository\ContentRepository.class
+com\klef\ms\sdp\dto\UsageRequest.class
+com\klef\ms\sdp\ContentServiceApplication.class
+com\klef\ms\sdp\client\UsageClient.class
+com\klef\ms\sdp\dto\ContentResponse$ContentResponseBuilder.class
+com\klef\ms\sdp\dto\ContentRequest.class
+com\klef\ms\sdp\configuration\SwaggerConfig.class
+com\klef\ms\sdp\service\ContentService.class
+com\klef\ms\sdp\exception\ResourceNotFoundException.class
+com\klef\ms\sdp\exception\GlobalExceptionHandler.class
+com\klef\ms\sdp\entity\Content$ContentBuilder.class
+com\klef\ms\sdp\entity\Content.class
+com\klef\ms\sdp\dto\ContentResponse.class
+com\klef\ms\sdp\service\ContentServiceImpl.class
