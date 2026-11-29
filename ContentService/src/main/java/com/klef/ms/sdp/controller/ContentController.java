@@ -34,6 +34,8 @@ import jakarta.validation.Valid;
 	
 		@Value("${server.port}")
 		private String port;
+		
+		
 	
 		@GetMapping("/")
 		public String home() {
@@ -44,6 +46,8 @@ import jakarta.validation.Valid;
 		public String instance() {
 			return "Content Service instance running on port: " + port;
 		}
+
+
 	
 		@PostMapping("/add")
 		public ResponseEntity<ContentResponse> saveContent(

@@ -34,35 +34,26 @@ public class AuthServiceImpl implements AuthService {
     private JwtUtil jwtUtil;
 
     @Override
-    public UserResponse registerUser(
-            RegisterRequest request) {
-
-        if (repository.existsByEmail(request.getEmail())) {
+    public UserResponse registerUser(RegisterRequest request)
+    {
+        if (repository.existsByEmail(request.getEmail()))
+        {
             throw new IllegalArgumentException(
                     "Email already exists"
             );
         }
 
-        if (repository.existsByContact(request.getContact())) {
+        if (repository.existsByContact(request.getContact()))
+        {
             throw new IllegalArgumentException(
                     "Contact number already exists"
             );
         }
 
-        Role userRole;
-
-        try {
-
-            userRole = Role.valueOf(
-                    request.getRole()
-                            .trim()
-                            .toUpperCase()
-            );
-
-        } catch (Exception e) {
-
+        if (!"USER".equalsIgnoreCase(request.getRole()))
+        {
             throw new IllegalArgumentException(
-                    "Role must be one of ADMIN, MANAGER, USER"
+                    "Public registration is allowed only for USER role"
             );
         }
 
@@ -75,7 +66,7 @@ public class AuthServiceImpl implements AuthService {
                         )
                 )
                 .contact(request.getContact())
-                .role(userRole)
+                .role(Role.USER)
                 .build();
 
         User savedUser = repository.save(user);

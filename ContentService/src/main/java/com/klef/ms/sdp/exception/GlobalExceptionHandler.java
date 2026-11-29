@@ -1,4 +1,5 @@
 package com.klef.ms.sdp.exception;
+
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -10,53 +11,98 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import feign.FeignException;
+import feign.RetryableException;
+
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class GlobalExceptionHandler
+{
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, Object>>
+        handleResourceNotFoundException(ResourceNotFoundException ex)
+    {
+        Map<String, Object> response = new HashMap<>();
 
-	@ExceptionHandler(ResourceNotFoundException.class)
-	public ResponseEntity<Map<String, Object>> handleResourceNotFoundException(
-			ResourceNotFoundException ex) {
+        response.put("timestamp", LocalDateTime.now());
+        response.put("status", HttpStatus.NOT_FOUND.value());
+        response.put("message", ex.getMessage());
 
-		Map<String, Object> response = new HashMap<>();
+        return new ResponseEntity<>(
+                response, HttpStatus.NOT_FOUND);
+    }
 
-		response.put("timestamp", LocalDateTime.now());
-		response.put("status", HttpStatus.NOT_FOUND.value());
-		response.put("message", ex.getMessage());
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>>
+        handleValidationException(MethodArgumentNotValidException ex)
+    {
+        Map<String, String> errors = new HashMap<>();
 
-		return new ResponseEntity<>(
-				response,
-				HttpStatus.NOT_FOUND);
-	}
+        for (FieldError error :
+                ex.getBindingResult().getFieldErrors())
+        {
+            errors.put(
+                    error.getField(),
+                    error.getDefaultMessage());
+        }
 
-	@ExceptionHandler(MethodArgumentNotValidException.class)
-	public ResponseEntity<Map<String, String>> handleValidationException(
-			MethodArgumentNotValidException ex) {
+        return new ResponseEntity<>(
+                errors, HttpStatus.BAD_REQUEST);
+    }
 
-		Map<String, String> errors = new HashMap<>();
+    @ExceptionHandler(RetryableException.class)
+    public ResponseEntity<Map<String, Object>>
+        handleRetryableException(RetryableException ex)
+    {
+        Map<String, Object> response = new HashMap<>();
 
-		for (FieldError error : ex.getBindingResult().getFieldErrors()) {
-			errors.put(
-					error.getField(),
-					error.getDefaultMessage());
-		}
+        response.put("timestamp", LocalDateTime.now());
+        response.put("status",
+                HttpStatus.SERVICE_UNAVAILABLE.value());
+        response.put("message",
+                "Usage Service is currently unavailable.");
 
-		return new ResponseEntity<>(
-				errors,
-				HttpStatus.BAD_REQUEST);
-	}
+        return new ResponseEntity<>(
+                response, HttpStatus.SERVICE_UNAVAILABLE);
+    }
 
-	@ExceptionHandler(Exception.class)
-	public ResponseEntity<Map<String, Object>> handleException(
-			Exception ex) {
+    @ExceptionHandler(FeignException.class)
+    public ResponseEntity<Map<String, Object>>
+        handleFeignException(FeignException ex)
+    {
+        Map<String, Object> response = new HashMap<>();
 
-		Map<String, Object> response = new HashMap<>();
+        HttpStatus status;
 
-		response.put("timestamp", LocalDateTime.now());
-		response.put("status", HttpStatus.INTERNAL_SERVER_ERROR.value());
-		response.put("message", ex.getMessage());
+        if (ex.status() == 503 || ex.status() == -1)
+        {
+            status = HttpStatus.SERVICE_UNAVAILABLE;
+        }
+        else
+        {
+            status = HttpStatus.BAD_GATEWAY;
+        }
 
-		return new ResponseEntity<>(
-				response,
-				HttpStatus.INTERNAL_SERVER_ERROR);
-	}
+        response.put("timestamp", LocalDateTime.now());
+        response.put("status", status.value());
+        response.put("message",
+                "Unable to communicate successfully with Usage Service.");
+
+        return new ResponseEntity<>(response, status);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, Object>>
+        handleException(Exception ex)
+    {
+        Map<String, Object> response = new HashMap<>();
+
+        response.put("timestamp", LocalDateTime.now());
+        response.put("status",
+                HttpStatus.INTERNAL_SERVER_ERROR.value());
+        response.put("message",
+                "An unexpected error occurred.");
+
+        return new ResponseEntity<>(
+                response, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
 }

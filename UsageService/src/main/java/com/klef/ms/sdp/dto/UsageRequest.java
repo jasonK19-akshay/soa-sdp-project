@@ -2,12 +2,16 @@ package com.klef.ms.sdp.dto;
 
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,8 +21,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class UsageRequest {
-
+public class UsageRequest
+{
     @NotNull(message = "User ID is required")
     @Positive(message = "User ID must be positive")
     private Long userId;
@@ -44,4 +48,15 @@ public class UsageRequest {
 
     private LocalDateTime endTime;
 
+    @JsonIgnore
+    @AssertTrue(message = "End time must not be before start time")
+    public boolean isValidTimeRange()
+    {
+        if (startTime == null || endTime == null)
+        {
+            return true;
+        }
+
+        return !endTime.isBefore(startTime);
+    }
 }

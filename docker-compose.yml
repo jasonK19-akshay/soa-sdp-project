@@ -1,0 +1,113 @@
+services:
+
+  # Eureka Server
+  eureka-server:
+    image: jas0nakshay/eureka-server:latest
+    build:
+      context: ./EurekaServer
+      dockerfile: Dockerfile
+    container_name: eureka-server
+    ports:
+      - "127.0.0.1:8761:8761"
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  # Auth Service
+  auth-service:
+    image: jas0nakshay/auth-service:latest
+    build:
+      context: ./AuthService
+      dockerfile: Dockerfile
+    container_name: auth-service
+    environment:
+      DB_URL: "jdbc:postgresql://dpg-dbi1sa6i0phs73cjvjrg-a.oregon-postgres.render.com:5432/ps_29_zqgn?sslmode=require"
+      DB_USERNAME: "ps_29_zqgn_user"
+      DB_PASSWORD: "jEjtopTh5uJO2Y9Xh94cyzGnCFIYucxW"
+      JWT_SECRET: "mysecretkeymysecretkeymysecretkey123"
+    depends_on:
+      - eureka-server
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  # Content Service
+  content-service:
+    image: jas0nakshay/content-service:latest
+    build:
+      context: ./ContentService
+      dockerfile: Dockerfile
+    container_name: content-service
+    environment:
+      DB_URL: "jdbc:postgresql://dpg-dbi1sa6i0phs73cjvjrg-a.oregon-postgres.render.com:5432/ps_29_zqgn?sslmode=require"
+      DB_USERNAME: "ps_29_zqgn_user"
+      DB_PASSWORD: "jEjtopTh5uJO2Y9Xh94cyzGnCFIYucxW"
+      GEMINI_API_KEY: "AQ.Ab8RN6JhG9mifUYtRAQIFbXn4g_bP8E7EawqijGpBm29zC5i5A"
+    depends_on:
+      - eureka-server
+      - usage-service
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  # Access Service
+  access-service:
+    image: jas0nakshay/access-service:latest
+    build:
+      context: ./AccessService
+      dockerfile: Dockerfile
+    container_name: access-service
+    environment:
+      DB_URL: "jdbc:postgresql://dpg-dbi1sa6i0phs73cjvjrg-a.oregon-postgres.render.com:5432/ps_29_zqgn?sslmode=require"
+      DB_USERNAME: "ps_29_zqgn_user"
+      DB_PASSWORD: "jEjtopTh5uJO2Y9Xh94cyzGnCFIYucxW"
+      JWT_SECRET: "mysecretkeymysecretkeymysecretkey123"
+    depends_on:
+      - eureka-server
+      - content-service
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  # Usage Service
+  usage-service:
+    image: jas0nakshay/usage-service:latest
+    build:
+      context: ./UsageService
+      dockerfile: Dockerfile
+    container_name: usage-service
+    environment:
+      DB_URL: "jdbc:postgresql://dpg-dbi1sa6i0phs73cjvjrg-a.oregon-postgres.render.com:5432/ps_29_zqgn?sslmode=require"
+      DB_USERNAME: "ps_29_zqgn_user"
+      DB_PASSWORD: "jEjtopTh5uJO2Y9Xh94cyzGnCFIYucxW"
+    depends_on:
+      - eureka-server
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  # API Gateway
+  api-gateway:
+    image: jas0nakshay/api-gateway:latest
+    build:
+      context: ./APIGateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "6006:6006"
+    environment:
+      JWT_SECRET: "mysecretkeymysecretkeymysecretkey123"
+    depends_on:
+      - eureka-server
+      - auth-service
+      - content-service
+      - access-service
+      - usage-service
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+# Docker Network
+networks:
+  microservices-network:
+    driver: bridge
